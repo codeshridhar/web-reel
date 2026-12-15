@@ -38,7 +38,7 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0);
   const t0 = performance.now(), dur = 1600;
   (function tick(t) {
-    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+    const p = Math.min(Math.max((t - t0) / dur, 0), 1), ease = 1 - Math.pow(1 - p, 3);
     el.textContent = (end * ease).toFixed(dec);
     if (p < 1) requestAnimationFrame(tick);
   })(t0);
