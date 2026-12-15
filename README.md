@@ -22,7 +22,8 @@
 index.html      → the whole website (one page)
 styles.css      → design system
 script.js       → interactions + Discord lead delivery
-assets/         → logo, favicon, social-share cover
+assets/         → logo, favicon, social-share cover (og-cover.png)
+.nojekyll       → tells GitHub Pages to serve files as-is (no Jekyll build)
 ```
 
 ## 👀 Preview locally
@@ -31,12 +32,17 @@ Open `index.html` in a browser — or run `python3 -m http.server 8000` in this 
 
 ## 🚀 Publish free on GitHub Pages
 
-1. Create a GitHub account → **New repository** → name it e.g. `web-and-reel` → Create.
-2. **Add file → Upload files** → drag in `index.html`, `styles.css`, `script.js` and the `assets` folder → Commit.
-3. Repo **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)` → Save.
-4. In ~1 minute your site is live at `https://YOUR-USERNAME.github.io/web-and-reel/`
+The site files live at the **root** of this repository (`index.html`, `styles.css`, `script.js`, `assets/`), so publishing is a one-time switch:
 
-**Later, with your custom domain:** buy `webandreel.com` (Cloudflare Registrar or Namecheap are cheapest) → GitHub repo **Settings → Pages → Custom domain** → enter the domain and add the DNS records GitHub shows you. Also switch `hello@webandreel.com` links to a real mailbox (Google Workspace or Zoho free tier).
+1. Repo **Settings → Pages** → *Build and deployment* → Source: **Deploy from a branch**
+2. Branch: **`main`**, folder: **`/ (root)`** → **Save**
+3. In ~1 minute the site is live at **https://codeshridhar.github.io/web-reel/**
+
+Every future push to `main` re-publishes automatically.
+
+**Link previews:** `index.html` contains absolute URLs pointing at `https://codeshridhar.github.io/web-reel/` (Open Graph image, canonical, etc.) so WhatsApp / LinkedIn / X show the branded preview card (`assets/og-cover.png`, 1200×630). If you later switch to a custom domain, search-and-replace `https://codeshridhar.github.io/web-reel/` in `index.html`.
+
+**Later, with your custom domain:** buy `webandreel.com` (Cloudflare Registrar or Namecheap are cheapest) → GitHub repo **Settings → Pages → Custom domain** → enter the domain and add the DNS records GitHub shows you. Then update the absolute URLs in `index.html` and switch `hello@webandreel.com` links to a real mailbox (Google Workspace or Zoho free tier).
 
 ## 📩 How leads reach your Discord
 
